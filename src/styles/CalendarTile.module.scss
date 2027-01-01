@@ -3,7 +3,7 @@
   align-items: center;
   gap: 5px;
   width: 100%;
-  min-width: 0;                                        // klucz: kafelek nie rozpycha kolumny
+  min-width: 0; // klucz: kafelek nie rozpycha kolumny
   border: 1px solid transparent;
   border-radius: 5px;
   padding: clamp(1px, 0.3vw, 3px) clamp(3px, 0.5vw, 6px);
@@ -12,13 +12,26 @@
   cursor: pointer;
   text-align: left;
 
-  &:hover { filter: brightness(0.96); }
+  &:hover {
+    filter: brightness(0.96);
+  }
 }
 
-.filled { border-style: solid; }
-.outlined { border-style: solid; }
-.dashed { border-style: dashed; }
-.muted { opacity: 0.8; }
+.filled {
+  border-style: solid;
+}
+
+.outlined {
+  border-style: solid;
+}
+
+.dashed {
+  border-style: dashed;
+}
+
+.muted {
+  opacity: 0.8;
+}
 
 
 .text {
@@ -44,4 +57,9 @@
 
 .fromCoach {
   box-shadow: inset 3px 0 0 #fcd34d;
+}
+
+.unresolved {
+  border-style: dotted;
+  border-width: 1.5px;
 }
