@@ -27,13 +27,11 @@ export function buildMonthGrid(anchor: Date): CalendarDay[] {
   });
 }
 
-// poniedziałek tygodnia, w którym leży podana data
 export function startOfWeek(d: Date): Date {
   const offset = (d.getDay() + 6) % 7;
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() - offset);
 }
 
-// 7 kolejnych dni od poniedziałku
 export function buildWeekGrid(anchor: Date): CalendarDay[] {
   const start = startOfWeek(anchor);
   const todayIso = toISODate(new Date());
@@ -44,20 +42,17 @@ export function buildWeekGrid(anchor: Date): CalendarDay[] {
   });
 }
 
-// "18:30" -> 1110 (minuty od północy); null -> null
 export function timeToMinutes(t: string | null): number | null {
   if (!t) return null;
   const [h, m] = t.split(":").map(Number);
   return h * 60 + m;
 }
 
-// "2026-08-15" -> "15.08.2026"
 export function formatDatePl(iso: string): string {
   const [y, m, d] = iso.split("-");
   return `${d}.${m}.${y}`;
 }
 
-// "2026-08-15" -> "sobota"
 export function weekdayPl(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   return new Intl.DateTimeFormat("pl-PL", { weekday: "long" }).format(
@@ -87,3 +82,33 @@ export const MONTH_NAMES = [
 ];
 
 export const WEEKDAY_NAMES = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'];
+
+export const MONTH_NAMES_GENITIVE = [
+  'stycznia',
+  'lutego',
+  'marca',
+  'kwietnia',
+  'maja',
+  'czerwca',
+  'lipca',
+  'sierpnia',
+  'września',
+  'października',
+  'listopada',
+  'grudnia',
+];
+
+export function addDays(d: Date, days: number): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
+}
+
+export function weekRangeLabel(weekStart: Date): string {
+  const end = addDays(weekStart, 6);
+  const g = MONTH_NAMES_GENITIVE;
+  const [sd, sm, sy] = [weekStart.getDate(), weekStart.getMonth(), weekStart.getFullYear()];
+  const [ed, em, ey] = [end.getDate(), end.getMonth(), end.getFullYear()];
+
+  if (sy !== ey) return `${sd} ${g[sm]} ${sy} – ${ed} ${g[em]} ${ey}`;
+  if (sm !== em) return `${sd} ${g[sm]} – ${ed} ${g[em]} ${ey}`;
+  return `${sd}–${ed} ${g[em]} ${ey}`;
+}

@@ -56,6 +56,11 @@ function Navbar() {
           <NavLink to="/statystyki" className={({ isActive }) => (isActive ? styles.tabActive : styles.tab)}>
             Statystyki
           </NavLink>
+          {user?.coach === true && (
+            <NavLink to="/podopieczni" className={({ isActive }) => (isActive ? styles.tabActive : styles.tab)}>
+              Podopieczni
+            </NavLink>
+          )}
            <NavLink to="/wspolpraca" className={({ isActive }) => (isActive ? styles.tabActive : styles.tab)}>
             Współpraca
           </NavLink>

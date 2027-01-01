@@ -19,6 +19,7 @@ import AdminUsersPage from './pages/AdminUsersPage';
 import TemplatesPage from './pages/TemplatesPage';
 import CooperationPage from './pages/CooperationPage';
 import AthleteLayout from './components/AthleteLayout';
+import CoachOverviewPage from './pages/CoachOverviewPage';
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
               <Route path="/statystyki" element={<StatisticsPage />} />
               <Route path="/wspolpraca" element={<CooperationPage />} />
               <Route path="/wspolpraca/zaproszenia" element={<Navigate to="/wspolpraca" replace />} />
+              <Route path="/podopieczni" element={<CoachOverviewPage />} />
               <Route path="/podopieczni/:athleteId" element={<AthleteLayout />}>
                 <Route index element={<Navigate to="kalendarz" replace />} />
                 <Route path="kalendarz" element={<CalendarPage />} />
